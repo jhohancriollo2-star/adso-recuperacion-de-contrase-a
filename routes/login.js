@@ -1,9 +1,6 @@
 import express from 'express';
-import { LoginUsers } from '../controllers/login.js'; // <-- Faltaban estas llaves
+import { LoginUsers } from '../controllers/login.js';
 
 const router = express.Router();
-
-// ruta de login de usuarios 
 router.post("/", LoginUsers);
-
 export default router;

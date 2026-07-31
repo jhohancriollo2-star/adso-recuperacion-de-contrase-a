@@ -1,9 +1,8 @@
 import express from "express";
-import { solicitarCodigo,cambiarPassword } from "../controllers/recuperar.js";
+import { solicitarCodigo, cambiarPassword } from "../controllers/recuperar.js";
 
-const router =express.Router();
+const router = express.Router();
 
-//creamos la ruta 
-router.post("/solicitar-codigo",solicitarCodigo);
-router.post("/cambiar-password",cambiarPassword);
+router.post("/solicitar-codigo", solicitarCodigo);
+router.post("/cambiar-password", cambiarPassword);
 export default router;

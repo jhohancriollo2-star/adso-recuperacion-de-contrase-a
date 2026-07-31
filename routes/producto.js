@@ -1,18 +1,16 @@
-import {Router} from "express";
-import{
-    getProductos,
-    getProductoporId,
-    crearProducto,
-    actualizarProducto,
-    eliminarProducto
-} from "../controllers/producto.js";
+import { Router } from 'express';
+import { verificarToken, soloAdmin } from "../middlewares/auth.middleware.js";
+import { getProducPorId, getProductos, crearProducto, actualizarProducto, eliminarProducto } from "../controllers/producto.js";
 
-const router=Router();
+const router = Router();
 
-router.get("/productos",getProductos);
-router.get("/productos/:id",getProductoporId);
-router.post("/productos",crearProducto);
-router.put("/productos/:id",actualizarProducto);
-router.delete("/productos/:id",eliminarProducto);
+// Rutas publicas
+router.get("/productos", getProductos);
+router.get("/productos/:id", getProducPorId);
+
+// Rutas protegidas
+router.post("/productos", verificarToken, soloAdmin, crearProducto);
+router.put("/productos/:id", verificarToken, soloAdmin, actualizarProducto);
+router.delete("/productos/:id", verificarToken, soloAdmin, eliminarProducto);
 
 export default router;

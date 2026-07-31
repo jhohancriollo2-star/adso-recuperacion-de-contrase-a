@@ -1,28 +1,28 @@
 import "dotenv/config";
 import express from 'express';
 import { conectarDB } from './db/db.js';
+
+// Importación de rutas
 import userRoutes from "./routes/user.js";
-import  LoginRoutes  from "./routes/login.js";
+import LoginRoutes from "./routes/login.js";
 import recuperarRoutes from "./routes/recuperar.js";
+import productRoutes from "./routes/producto.js";
 
 const app = express();
+
+// Conexión a la base de datos
 conectarDB();
 
-// Middleware
+// Middlewares
 app.use(express.json());
 
-//rutas de usuario
-app.use("/usuario",userRoutes);
-//rutas de login
-app.use("/login",LoginRoutes);
+// Rutas
+app.use("/usuario", userRoutes);
+app.use("/login", LoginRoutes);
+app.use("/recuperar", recuperarRoutes);
+app.use("/api", productRoutes);
 
-
-//rutas de recuperar
-app.use("/recuperar",recuperarRoutes);
-
-
-
-
+// Arranque
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
